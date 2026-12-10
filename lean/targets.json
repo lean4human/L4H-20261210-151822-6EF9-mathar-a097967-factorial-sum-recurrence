@@ -24,6 +24,30 @@
           "value": "前五项和这条递推式确定整个阶乘和数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty sum at n=0 gives the listed initial value. At n=5 all six recurrence terms are defined, including the term at index zero.",
+        "correspondence": {
+          "conclusion": "The six terms have the same indices, coefficients and signs as the OEIS recurrence. Their rational weighted sum must equal zero.",
+          "correspondence": "Finset.Icc encodes exactly the inclusive sum. Natural subtraction gives its factorial argument and the recurrence indices. Casts and the rational codomain preserve the intended arithmetic.",
+          "definitions": "The literal value is a rational sum over the inclusive natural interval 1 through n. The parentheses in the program listings confirm the two factorial factors in the denominator.",
+          "hypotheses": "The recurrence starts at n=5 in the registered interpretation, because the original line leaves the onset implicit and uses n−5 on a sequence whose OFFSET starts at zero.",
+          "reviewer": "site-review-N4ZKQ1MDpAS-GTjKC1NZ5TLiq1qY-q36s9XXczxAHrA",
+          "scope": "The target is exactly the literal factorial sum recurrence over all natural n≥5. The companion identities printed in FORMULA and the archive’s unspecified negative-index extension fall outside this target.",
+          "source_statement": "OEIS A097967 gives the factorial sum at the start of FORMULA line 1 and the conjectured recurrence and Mathar attribution on FORMULA line 2."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sums, inclusive intervals, factorial, natural arithmetic and rational arithmetic. The proof citation is the separately pinned Trureturing theorem.",
+        "domains": "Both indices and factorials are natural. Factorial values are cast to the rationals before division, and all signed recurrence arithmetic takes place in the rationals.",
+        "evidence": {
+          "audit_sha256": "ae2ae757d12b367d7cf17f5be8736d3b908cae4dc3909335591291046b41d53f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76df115240edd7ed36110dff6d90c7d6ad9cb85b4b305776a1443fd7db7a28d6"
+        },
+        "nonvacuity": "The index n=5 satisfies the only bound and every larger natural index is included. All factorial denominators are nonzero in the rationals.",
+        "preparer": "site-publication-cdc0c30d28246141acc85f2c47a6b5ac1275084e",
+        "reviewer": "site-review-N4ZKQ1MDpAS-GTjKC1NZ5TLiq1qY-q36s9XXczxAHrA",
+        "source_sha256": "b02189a5ed5df86523b1cf6681844a241a08d82c8fa5182e648875355d00b85d",
+        "target_digest": "6ddbdad4175e90db10edd5b88c44acfcafe0351126196f7672cfe60038690bf6"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "cdc0c30d28246141acc85f2c47a6b5ac1275084e",
         "sha256": "b02189a5ed5df86523b1cf6681844a241a08d82c8fa5182e648875355d00b85d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ddbdad4175e90db10edd5b88c44acfcafe0351126196f7672cfe60038690bf6"
     }
   }
