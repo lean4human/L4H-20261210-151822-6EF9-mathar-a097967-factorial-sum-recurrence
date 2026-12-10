@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.Icc 1 0 is empty and gives zero, in agreement with the source OFFSET and first value. At k=n the denominator uses 0!, which equals one.",
+      "clause": "factorial-sum-definition",
+      "conclusion": "The function matharA097967Literal has type ℕ → ℚ and its defining body is exactly the factorial sum at the start of the first OEIS FORMULA line.",
+      "definitions": "The numerator is n! times the whole expression k!+1. The denominator is the product of k! and (n−k)!, computed from natural factorials and evaluated in the rationals.",
+      "dependencies": "The definition uses Mathlib natural factorial, the inclusive finite interval, finite sums and rational casts, multiplication and division. The factorial factors are positive.",
+      "hypotheses": "The definition needs only a natural n. Membership in Finset.Icc 1 n supplies 1 ≤ k and k ≤ n whenever a summand is evaluated.",
+      "nonvacuity": "The natural index n=0 has an assigned value, and at n=1 the interval contains exactly k=1, so the definition also has a nonempty instance.",
+      "quantifiers": "The definition supplies a value for every natural n. The summation variable k ranges over the natural numbers in the closed interval from one through n.",
+      "scope_and_credit": "Ross La Haye is credited for the OEIS entry. The imported definition uses the first displayed factorial sum and its grouping is confirmed by the OEIS program listings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, Icc 1 n contains no summands. At n=5, the largest lag n−5 is zero, so the recurrence uses the defined value a(0) without underflow.",
+      "clause": "index-arithmetic-and-empty-sum",
+      "conclusion": "An empty interval yields a(0)=0. The rational types of the sum, the recurrence coefficients and the equality match the arithmetic conventions in the frozen manuscript.",
+      "definitions": "The difference n−k is evaluated in ℕ before taking factorial. Each factorial value is coerced to ℚ before forming the quotient, and signed recurrence coefficients use the rational cast of n.",
+      "dependencies": "The reasoning uses the semantics of the empty Finset sum, natural subtraction, natural factorial and casts to the rationals, together with the explicit lower bound on n.",
+      "hypotheses": "No integrality premise is imposed on the sum. The interval ensures k ≤ n, and the recurrence has the single eligibility condition 5 ≤ n over natural indices.",
+      "nonvacuity": "Factorials of all natural arguments are at least one, so the rational division has nonzero denominator on the entire summation interval. The index n=5 is admissible.",
+      "quantifiers": "The empty sum convention concerns the single case n=0. The natural index convention applies to the bound index k and every sequence argument in the recurrence.",
+      "scope_and_credit": "These conventions implement the nonnegative indexing shown by the OEIS OFFSET. The rational encoding accommodates the signed coefficients and the displayed quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence starts at five and includes n=5, which uses the initial value of the literal sum at zero. Smaller n are still in the domain of the sequence definition.",
+      "clause": "universal-recurrence-domain",
+      "conclusion": "For each index in the full registered range the implication yields the same six-term equality to zero, including at the first eligible index.",
+      "definitions": "The lower bound makes each recurrence argument n−j, for j from zero through five, a natural index with its usual arithmetic value.",
+      "dependencies": "The interpretation uses the nonnegative domain from OFFSET and the maximum lag of five from the signed recurrence, with the order and subtraction on natural numbers.",
+      "hypotheses": "The sole logical hypothesis is 5 ≤ n. The fixed conjecture line omits an explicit onset, and the archived interpretation selects the range in which all displayed terms are defined.",
+      "nonvacuity": "The choice n=5 witnesses the lower-bound hypothesis. Every natural n above it is also included by the same implication.",
+      "quantifiers": "The target means every n of type ℕ with 5 ≤ n. There is neither a finite upper bound nor a separately chosen eventual threshold.",
+      "scope_and_credit": "The 2013 conjecture is due to R. J. Mathar. The explicit lower bound records the archived interpretation of the original line with nonnegative indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=5 the lagged terms use indices four through zero. Their values all follow from the same inclusive factorial sum, including the empty sum at zero.",
+      "clause": "six-term-recurrence",
+      "conclusion": "The coefficients in descending index order are 1, −n−6, 6n+7, −13n+14, 4(3n−8) and 4(−n+4). Lean sets their weighted sum equal to zero, in the same direction as the conjecture.",
+      "definitions": "The terms are the literal factorial sums at n, n−1, n−2, n−3, n−4 and n−5. The integer constants and the coefficient occurrences of n are interpreted in ℚ.",
+      "dependencies": "The equality uses the literal sum definition and rational operations for every coefficient. The pinned Trureturing result has the same definition and equality after unfolding.",
+      "hypotheses": "The only antecedent is 5 ≤ n. No positivity, integrality, initial-value assumption or generating-function premise is added to the target.",
+      "nonvacuity": "The admissible n=5 instance gives an actual equality of six defined rational terms. The statement applies in the same form at every larger index.",
+      "quantifiers": "The equality is required for every natural n satisfying 5 ≤ n. The expression evaluates all six values of the one function defined in Target.lean.",
+      "scope_and_credit": "Mathar supplied the recurrence conjecture on the second OEIS FORMULA line. Trureturing later supplied the positive proof of the full registered range at the pinned result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76df115240edd7ed36110dff6d90c7d6ad9cb85b4b305776a1443fd7db7a28d6",
+  "repository": "lean4human/L4H-20261210-151822-6EF9-mathar-a097967-factorial-sum-recurrence",
+  "reviewer_operation": "site-review-N4ZKQ1MDpAS-GTjKC1NZ5TLiq1qY-q36s9XXczxAHrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first OEIS FORMULA line and both program listings specify the literal quotient with inclusive endpoints. OFFSET and the first listed value support the zero case. The second FORMULA line contains one dated conjecture. Its five lags and the nonnegative sequence domain give the registered onset at five. The clauses account for the literal definition, arithmetic, quantifier and all six coefficients and the equality. The fixed page lists companion equalities as assertions and supplies no independent posed question or proof of the full recurrence. The later fixed Trureturing declaration proves the entire registered target.",
+  "source_digest": "b02189a5ed5df86523b1cf6681844a241a08d82c8fa5182e648875355d00b85d",
+  "target_id": "proposition"
+}
