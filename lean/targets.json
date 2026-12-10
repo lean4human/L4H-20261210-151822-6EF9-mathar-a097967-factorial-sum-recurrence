@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151822-6EF9-mathar-a097967-factorial-sum-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\in\\mathbb{N}$, define $a(n)\\in\\mathbb{Q}$ by\n\n$$\na(n)=\\sum_{k=1}^{n}\\frac{n!(k!+1)}{k!(n-k)!}.\n$$\n\nProve that for every natural number $n\\ge 5$,\n\n$$\n\\begin{aligned}\n&a(n)+(-n-6)a(n-1)+(6n+7)a(n-2)+(-13n+14)a(n-3)\\\\\n&\\qquad+4(3n-8)a(n-4)+4(-n+4)a(n-5)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s recurrence conjecture for the OEIS A097967 factorial sum",
+          "value": "The recurrence determines the entire factorial-sum sequence from its first five values."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb{N}$，定义 $a(n)\\in\\mathbb{Q}$ 如下。\n\n$$\na(n)=\\sum_{k=1}^{n}\\frac{n!(k!+1)}{k!(n-k)!}.\n$$\n\n证明下式对每个满足 $n\\ge 5$ 的自然数 $n$ 成立。\n\n$$\n\\begin{aligned}\n&a(n)+(-n-6)a(n-1)+(6n+7)a(n-2)+(-13n+14)a(n-3)\\\\\n&\\qquad+4(3n-8)a(n-4)+4(-n+4)a(n-5)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A097967 阶乘和的递推猜想",
+          "value": "前五项和这条递推式确定整个阶乘和数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A097967, FORMULA, second line marked “Conjecture”, R. J. Mathar, May 29, 2013. The first FORMULA line gives the factorial sum and OFFSET starts the sequence at zero. The registered range $n\\ge 5$ keeps all six indices nonnegative. The conjecture line leaves the starting index implicit.",
+        "path": "README.md",
+        "prior_credit": "Ross La Haye authored the OEIS entry. R. J. Mathar posted the recurrence conjecture. The cited Trureturing theorem proves the recurrence for the factorial sum at every index from five onward.\n\nRoss La Haye 录入了 OEIS 条目。R. J. Mathar 提出了递推猜想。所引 Trureturing 定理证明该递推对阶乘和在所有从五开始的下标成立。",
+        "revision": "cdc0c30d28246141acc85f2c47a6b5ac1275084e",
+        "sha256": "b02189a5ed5df86523b1cf6681844a241a08d82c8fa5182e648875355d00b85d"
+      },
+      "state": "preparing",
+      "target_digest": "6ddbdad4175e90db10edd5b88c44acfcafe0351126196f7672cfe60038690bf6"
+    }
+  }
 }
